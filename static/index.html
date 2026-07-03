@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureFinAI — Sécurité IA pour le Mobile Money</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --indigo: #2B2A8C;
+  --indigo-deep: #1E1D66;
+  --gold: #F5A623;
+  --gold-soft: #FFD98A;
+  --bg: #F7F8FC;
+  --ink: #16163A;
+  --ink-soft: #5C5C82;
+  --card: #FFFFFF;
+  --line: #E7E8F5;
+  --green: #1EA672;
+  --red: #E5484D;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background: var(--bg);
+  font-family:'Inter', sans-serif;
+  color: var(--ink);
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 18px 5%;
+  background:#fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top:0;
+  z-index: 50;
+}
+
+.logo{
+  font-family:'Sora', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.logo .secure{ color: var(--gold); }
+.logo .finai{ color: var(--indigo); }
+.logo-mark{
+  width: 30px; height:30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--indigo), var(--gold));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:14px; font-weight:800;
+}
+
+.nav-links{ display:flex; gap: 30px; list-style:none; }
+.nav-links a{
+  text-decoration:none; color: var(--ink); font-weight: 600; font-size: 14.5px;
+  transition: color 0.15s ease;
+}
+.nav-links a:hover{ color: var(--indigo); }
+
+.nav-right{ display:flex; align-items:center; gap: 14px; }
+
+.btn-outline{
+  padding: 10px 20px; border: 1.5px solid var(--indigo); border-radius: 999px;
+  color: var(--indigo); font-weight: 700; font-size: 14px; text-decoration:none;
+  background:#fff; transition: all 0.15s ease; cursor:pointer;
+}
+.btn-outline:hover{ background: var(--indigo); color:#fff; }
+
+.badge-live{
+  display:flex; align-items:center; gap:6px; font-size: 12.5px; font-weight:700;
+  padding: 6px 12px; border-radius: 999px; transition: all 0.2s ease;
+}
+.badge-live.ok{ color: #1EA672; background: #E9FBF3; }
+.badge-live.down{ color: #E5484D; background: #FDEBEC; }
+.badge-live .dot{
+  width:7px; height:7px; border-radius:50%; background: currentColor;
+  box-shadow: 0 0 0 3px currentColor; opacity: 0.9;
+}
+
+.hero{ text-align:center; padding: 80px 6% 50px; }
+.hero-eyebrow{
+  display:inline-block; font-size: 13px; font-weight:700; letter-spacing: 0.06em;
+  text-transform:uppercase; color: var(--gold); background: #FFF3DC;
+  padding: 7px 16px; border-radius: 999px; margin-bottom: 22px;
+}
+h1{
+  font-family:'Sora', sans-serif; font-size: clamp(30px, 5vw, 50px); font-weight: 800;
+  line-height: 1.12; color: var(--ink); max-width: 760px; margin: 0 auto 20px;
+}
+h1 span{ color: var(--indigo); }
+.hero-sub{
+  font-size: 16.5px; color: var(--ink-soft); max-width: 540px; margin: 0 auto 34px; line-height:1.6;
+}
+.hero-actions{ display:flex; gap: 14px; justify-content:center; flex-wrap:wrap; }
+.btn-primary{
+  padding: 14px 28px; border-radius: 999px; background: var(--indigo); color:#fff;
+  font-weight:700; font-size: 15px; text-decoration:none;
+  box-shadow: 0 14px 28px rgba(43,42,140,0.25); transition: transform 0.15s ease;
+  border:none; cursor:pointer;
+}
+.btn-primary:hover{ transform: translateY(-2px); }
+.btn-ghost{
+  padding: 14px 28px; border-radius: 999px; background: #fff; color: var(--ink);
+  border: 1.5px solid var(--line); font-weight:700; font-size: 15px; text-decoration:none;
+  transition: border-color 0.15s ease;
+}
+.btn-ghost:hover{ border-color: var(--indigo); }
+
+.steps{
+  max-width: 900px; margin: 0 auto 70px; padding: 0 6%;
+  display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+@media (max-width: 700px){ .steps{ grid-template-columns: 1fr; } }
+.step-card{ background:#fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align:left; }
+.step-num{
+  width:28px; height:28px; border-radius: 50%; background: var(--indigo); color:#fff;
+  font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; margin-bottom: 12px;
+}
+.step-title{ font-weight:700; font-size:14.5px; margin-bottom:6px; }
+.step-desc{ font-size: 13px; color: var(--ink-soft); line-height:1.5; }
+
+.section-title{
+  text-align:center; font-family:'Sora', sans-serif; font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800; margin-bottom: 10px;
+}
+.section-sub{
+  text-align:center; color: var(--ink-soft); font-size:15px; max-width: 480px; margin: 0 auto 44px;
+}
+
+.playground{ max-width: 1000px; margin: 0 auto; padding: 40px 6% 90px; }
+
+.module-tabs{ display:flex; gap: 10px; justify-content:center; flex-wrap:wrap; margin-bottom: 34px; }
+.tab-btn{
+  padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line); background:#fff;
+  font-weight:700; font-size: 13.5px; cursor:pointer; color: var(--ink-soft);
+  transition: all 0.15s ease; display:flex; align-items:center; gap:8px;
+}
+.tab-btn.active{ border-color: var(--indigo); background: var(--indigo); color:#fff; }
+
+.module-panel{ display:none; }
+.module-panel.active{ display:block; }
+
+.endpoint-card{
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  margin-bottom: 18px; overflow:hidden;
+}
+.endpoint-header{
+  display:flex; align-items:center; gap: 12px; padding: 18px 20px; cursor:pointer; user-select:none;
+}
+.method-badge{
+  font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 6px;
+  font-family: monospace; color:#fff; flex-shrink:0;
+}
+.method-post{ background: var(--green); }
+.method-get{ background: var(--indigo); }
+
+.endpoint-title{ font-weight:700; font-size: 14.5px; flex:1; }
+.endpoint-desc{ font-size: 12.5px; color: var(--ink-soft); margin-top:2px; }
+.chevron{ font-size: 13px; color: var(--ink-soft); transition: transform 0.2s ease; }
+.endpoint-card.open .chevron{ transform: rotate(180deg); }
+
+.endpoint-body{ display:none; padding: 0 20px 22px; border-top: 1px solid var(--line); }
+.endpoint-card.open .endpoint-body{ display:block; padding-top: 18px; }
+
+.field-row{ margin-bottom: 14px; }
+.field-label{ font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; display:block; }
+.field-label .required{ color: var(--red); }
+.field-hint{ font-size:11px; color: var(--ink-soft); font-weight:500; margin-left: 4px; }
+
+input.field-input, textarea.field-input{
+  width:100%; padding: 10px 13px; border-radius: 10px; border: 1.5px solid var(--line);
+  background: #FBFBFF; font-family:'Inter', sans-serif; font-size: 13.5px; color: var(--ink); outline:none;
+}
+input.field-input:focus, textarea.field-input:focus{ border-color: var(--indigo); }
+textarea.field-input{ min-height: 70px; resize:vertical; font-family: monospace; }
+
+.checkbox-row{ display:flex; align-items:center; gap:8px; }
+
+.test-btn{
+  padding: 11px 22px; border-radius: 10px; border:none; background: var(--indigo); color:#fff;
+  font-weight:700; font-size: 13.5px; cursor:pointer; margin-top: 4px;
+}
+.test-btn:hover{ background: var(--indigo-deep); }
+.test-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+
+.result-box{
+  margin-top: 16px; border-radius: 12px; padding: 14px 16px; font-family: monospace;
+  font-size: 12.5px; white-space: pre-wrap; word-break: break-word; display:none;
+  max-height: 320px; overflow:auto;
+}
+.result-box.show{ display:block; }
+.result-box.ok{ background: #EAFBF3; border: 1px solid #BEEBD6; color: #0F6B45; }
+.result-box.err{ background: #FDECEC; border: 1px solid #F4C2C2; color: #9C2A2E; }
+
+.no-api-msg{
+  text-align:center; padding: 40px 20px; color: var(--ink-soft); font-size: 14px;
+  background:#fff; border: 1px dashed var(--line); border-radius: 16px;
+}
+
+.trust{ background: var(--indigo-deep); color:#fff; padding: 54px 6%; text-align:center; }
+.trust h2{ font-family:'Sora', sans-serif; font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; margin-bottom: 14px; }
+.trust p{ color: #C9C8EA; max-width: 520px; margin: 0 auto 30px; font-size:14.5px; line-height:1.6; }
+.stat-row{ display:flex; justify-content:center; gap: 50px; flex-wrap:wrap; }
+.stat{ text-align:center; }
+.stat-num{ font-family:'Sora', sans-serif; font-size: 30px; font-weight: 800; color: var(--gold); }
+.stat-label{ font-size: 12.5px; color: #B7B6E0; margin-top:4px; }
+
+footer{ padding: 30px 6%; text-align:center; color: var(--ink-soft); font-size: 13px; background:#fff; border-top: 1px solid var(--line); }
+
+.wa-float{
+  position:fixed; bottom: 24px; right: 24px; width: 52px; height:52px; border-radius:50%;
+  background: #25D366; display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 10px 24px rgba(37,211,102,0.4); cursor:pointer; z-index: 40; text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">S</div>
+    <span class="secure">Secure</span><span class="finai">FinAI</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#playground">Tester en direct</a></li>
+    <li><a href="/docs">Documentation technique</a></li>
+    <li><a href="#hackathon">À propos</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="badge-live ok" id="apiBadge"><span class="dot"></span>Vérification…</span>
+    <a href="#playground" class="btn-outline">Essayer maintenant</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">Hackathon Mobile Money 2026</span>
+  <h1>Testez la sécurité IA <span>sans écrire une ligne de code</span></h1>
+  <p class="hero-sub">Fraude, KYC biométrique, cybersécurité et IA responsable : remplissez un formulaire, cliquez sur "Tester", et voyez le résultat instantanément.</p>
+  <div class="hero-actions">
+    <a href="#playground" class="btn-primary">Commencer un test</a>
+    <a href="/docs" class="btn-ghost">Vue développeur (Swagger)</a>
+  </div>
+</section>
+
+<div class="steps">
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-title">Choisissez un module</div>
+    <div class="step-desc">Fraude, KYC, cybersécurité ou IA responsable — chaque onglet correspond à une capacité de la plateforme.</div>
+  </div>
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-title">Remplissez le formulaire</div>
+    <div class="step-desc">Des champs simples remplacent le JSON brut. Des valeurs d'exemple sont déjà pré-remplies.</div>
+  </div>
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-title">Voyez le résultat</div>
+    <div class="step-desc">La réponse de l'API s'affiche directement, en vert si tout va bien, en rouge sinon.</div>
+  </div>
+</div>
+
+<div class="playground" id="playground">
+  <div class="section-title">Testez chaque module en direct</div>
+  <p class="section-sub">Les formulaires ci-dessous appellent directement l'API SecureFinAI qui tourne sur ce serveur.</p>
+  <div id="playgroundContent">
+    <div class="no-api-msg" id="loadingMsg">Connexion à l'API en cours…</div>
+  </div>
+</div>
+
+<section class="trust" id="hackathon">
+  <h2>Conçu offline-first, pour l'Afrique</h2>
+  <p>Architecture FastAPI + Docker Compose + Redis, interfaces multilingues, et une plateforme pensée pour fonctionner même en connectivité limitée.</p>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">modules IA</div></div>
+    <div class="stat"><div class="stat-num">48h</div><div class="stat-label">de hackathon</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">API opérationnelle</div></div>
+  </div>
+</section>
+
+<footer>SecureFinAI — Projet réalisé pour le Hackathon Mobile Money · propulsé par FastAPI</footer>
+
+<a href="https://wa.me/2250779623366" target="_blank" class="wa-float" title="Contacter sur WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.45.79 3.08 1.21 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.13-.28.28-.12.55.16.27.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.2 1.37.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.52.72 1.78.85.26.13.43.19.5.3.06.11.06.63-.18 1.31z"/></svg>
+</a>
+
+<script>
+const MODULE_DEFS = [
+  { key: 'fraud',      label: '🛡️ Fraude',         match: ['fraud'] },
+  { key: 'kyc',        label: '🪪 KYC',             match: ['kyc'] },
+  { key: 'cyber',      label: '🔒 Cybersécurité',   match: ['cyber'] },
+  { key: 'responsible',label: '🤝 IA responsable',  match: ['responsible'] },
+];
+
+function guessExample(fieldName, schemaType){
+  const n = fieldName.toLowerCase();
+  if(schemaType === 'boolean') return false;
+  if(n.includes('user_id')) return 'user_001';
+  if(n.includes('transaction_id')) return 'txn_20260703_001';
+  if(n.includes('amount')) return 15000;
+  if(n.includes('email')) return 'exemple@securefinai.africa';
+  if(n.includes('phone') || n.includes('tel')) return '+2250700000000';
+  if(n.includes('date')) return new Date().toISOString().slice(0,10);
+  if(n.includes('country') || n.includes('pays')) return 'CI';
+  if(n.includes('location') || n.includes('lieu')) return 'Abidjan';
+  if(n.includes('name') || n.includes('nom')) return 'Aïcha Koné';
+  if(n.includes('score')) return 0.5;
+  if(schemaType === 'integer' || schemaType === 'number') return 100;
+  return '';
+}
+
+function resolveSchema(schema, components){
+  if(!schema) return null;
+  if(schema['$ref']){
+    const refName = schema['$ref'].split('/').pop();
+    return resolveSchema(components.schemas[refName], components);
+  }
+  return schema;
+}
+
+async function loadPlayground(){
+  const content = document.getElementById('playgroundContent');
+  const badge = document.getElementById('apiBadge');
+  try{
+    const res = await fetch('/openapi.json');
+    if(!res.ok) throw new Error('openapi indisponible');
+    const spec = await res.json();
+    badge.className = 'badge-live ok';
+    badge.innerHTML = '<span class="dot"></span>API en ligne';
+
+    const components = spec.components || { schemas: {} };
+    const buckets = {};
+    MODULE_DEFS.forEach(m => buckets[m.key] = []);
+
+    Object.entries(spec.paths || {}).forEach(([path, methods]) => {
+      Object.entries(methods).forEach(([method, op]) => {
+        if(!['get','post','put','patch','delete'].includes(method)) return;
+        const haystack = (path + ' ' + (op.tags || []).join(' ')).toLowerCase();
+        const bucketKey = MODULE_DEFS.find(m => m.match.some(k => haystack.includes(k)))?.key;
+        if(!bucketKey) return;
+        buckets[bucketKey].push({ path, method, op });
+      });
+    });
+
+    const tabsHtml = MODULE_DEFS
+      .filter(m => buckets[m.key].length > 0)
+      .map((m, i) => `<button class="tab-btn ${i===0?'active':''}" data-tab="${m.key}">${m.label}</button>`)
+      .join('');
+
+    const panelsHtml = MODULE_DEFS
+      .filter(m => buckets[m.key].length > 0)
+      .map((m, i) => `
+        <div class="module-panel ${i===0?'active':''}" data-panel="${m.key}">
+          ${buckets[m.key].map(ep => renderEndpointCard(ep, components)).join('')}
+        </div>
+      `).join('');
+
+    content.innerHTML = tabsHtml ? `<div class="module-tabs">${tabsHtml}</div>${panelsHtml}` :
+      '<div class="no-api-msg">Aucun endpoint détecté dans les modules attendus.</div>';
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelector(`.module-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.endpoint-header').forEach(h => {
+      h.addEventListener('click', () => h.closest('.endpoint-card').classList.toggle('open'));
+    });
+
+    document.querySelectorAll('.test-btn').forEach(btn => {
+      btn.addEventListener('click', () => runTest(btn));
+    });
+
+  }catch(e){
+    badge.className = 'badge-live down';
+    badge.innerHTML = '<span class="dot"></span>API hors ligne';
+    content.innerHTML = `
+      <div class="no-api-msg">
+        Impossible de joindre l'API pour le moment.<br>
+        Vérifie que le serveur tourne bien (<code>python -m uvicorn main:app --reload --port 8000</code>) puis recharge cette page.
+      </div>`;
+  }
+}
+
+let endpointCounter = 0;
+
+function renderEndpointCard(ep, components){
+  endpointCounter++;
+  const id = `ep-${endpointCounter}`;
+  const { path, method, op } = ep;
+  const title = op.summary || path;
+  const desc = op.description || '';
+
+  const pathParams = (op.parameters || []).filter(p => p.in === 'path');
+  const queryParams = (op.parameters || []).filter(p => p.in === 'query');
+
+  let bodyProps = [];
+  let requiredSet = new Set();
+  const bodySchemaRef = op.requestBody?.content?.['application/json']?.schema;
+  if(bodySchemaRef){
+    const resolved = resolveSchema(bodySchemaRef, components);
+    if(resolved?.properties){
+      bodyProps = Object.entries(resolved.properties);
+      requiredSet = new Set(resolved.required || []);
+    }
+  }
+
+  const fieldsHtml = [
+    ...pathParams.map(p => renderField(`${id}__path__${p.name}`, p.name, p.schema?.type, true, 'URL')),
+    ...queryParams.map(p => renderField(`${id}__query__${p.name}`, p.name, p.schema?.type, requiredSet.has(p.name), 'paramètre')),
+    ...bodyProps.map(([name, schema]) => renderField(`${id}__body__${name}`, name, schema.type, requiredSet.has(name), 'champ')),
+  ].join('');
+
+  return `
+    <div class="endpoint-card" id="${id}" data-path="${path}" data-method="${method}">
+      <div class="endpoint-header">
+        <span class="method-badge method-${method}">${method.toUpperCase()}</span>
+        <div style="flex:1">
+          <div class="endpoint-title">${title}</div>
+          ${desc ? `<div class="endpoint-desc">${desc}</div>` : ''}
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="endpoint-body">
+        ${fieldsHtml || '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:12px;">Aucune information à fournir, cliquez simplement sur Tester.</p>'}
+        <button class="test-btn" type="button">Tester cet endpoint</button>
+        <div class="result-box"></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderField(fieldId, name, type, required, kind){
+  const example = guessExample(name, type);
+  if(type === 'boolean'){
+    return `
+      <div class="field-row">
+        <label class="field-label">${name}${required?' <span class="required">*</span>':''} <span class="field-hint">(${kind})</span></label>
+        <div class="checkbox-row">
+          <input type="checkbox" class="field-input" id="${fieldId}" ${example ? 'checked' : ''}>
+        </div>
+      </div>`;
+  }
+  const inputType = (type === 'integer' || type === 'number') ? 'number' : 'text';
+  return `
+    <div class="field-row">
+      <label class="field-label">${name}${required?' <span class="required">*</span>':''} <span class="field-hint">(${kind})</span></label>
+      <input type="${inputType}" class="field-input" id="${fieldId}" value="${example}" placeholder="${name}">
+    </div>`;
+}
+
+async function runTest(btn){
+  const card = btn.closest('.endpoint-card');
+  const resultBox = card.querySelector('.result-box');
+  let path = card.dataset.path;
+  const method = card.dataset.method;
+
+  const query = new URLSearchParams();
+  const body = {};
+
+  card.querySelectorAll('.field-input').forEach(input => {
+    const parts = input.id.split('__');
+    const kind = parts[1];
+    const name = parts[2];
+    let value = input.type === 'checkbox' ? input.checked : input.value;
+    if(input.type === 'number' && value !== '') value = Number(value);
+    if(kind === 'path'){
+      path = path.replace(`{${name}}`, encodeURIComponent(value));
+    }else if(kind === 'query'){
+      if(value !== '') query.append(name, value);
+    }else if(kind === 'body'){
+      body[name] = value;
+    }
+  });
+
+  const url = path + (query.toString() ? `?${query.toString()}` : '');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+  resultBox.className = 'result-box show';
+  resultBox.textContent = 'Chargement…';
+
+  try{
+    const opts = { method: method.toUpperCase() };
+    if(method !== 'get' && Object.keys(body).length){
+      opts.headers = { 'Content-Type': 'application/json' };
+      opts.body = JSON.stringify(body);
+    }
+    const res = await fetch(url, opts);
+    const text = await res.text();
+    let pretty;
+    try{ pretty = JSON.stringify(JSON.parse(text), null, 2); } catch { pretty = text; }
+    resultBox.className = 'result-box show ' + (res.ok ? 'ok' : 'err');
+    resultBox.textContent = `Statut ${res.status}\n\n${pretty}`;
+  }catch(e){
+    resultBox.className = 'result-box show err';
+    resultBox.textContent = `Erreur réseau : ${e.message}`;
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Tester cet endpoint';
+  }
+}
+
+loadPlayground();
+</script>
+
+</body>
+</html>
